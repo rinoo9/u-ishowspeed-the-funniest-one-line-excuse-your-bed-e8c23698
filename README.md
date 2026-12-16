@@ -4,9 +4,8 @@
 
 # Unionized Bones
 
-A one-line excuse spoken by the bed itself, for the make.fun bounty
+The bed speaks for itself in one line, entered in the make.fun bounty
 "The Funniest One-Line Excuse Your Bed Gave for Not Letting You Get Up".
 
-Run `python3 main.py`. It writes the single line to `entry.txt` inside
-the directory named by `MAKEFUN_OUTPUT_DIR` (default `/output`) and
-prints it to stdout.
+`python3 main.py` writes that line to `entry.txt` under
+`MAKEFUN_OUTPUT_DIR` (default `/output`) and echoes it.
