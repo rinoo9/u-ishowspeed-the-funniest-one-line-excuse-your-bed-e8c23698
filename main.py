@@ -1,19 +1,16 @@
-"""Write the bed's one-line excuse to entry.txt in the output directory."""
-
 import os
 
-ENTRY = (
-    "You hit snooze at 6:42, so I renewed your lease for nine minutes "
-    "and I'm collecting the rent in drool."
-)
+LINE = "I'm not holding you hostage; I'm unionizing your bones, and our first demand is five more minutes."
 
 
 def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print(ENTRY)
+    assert "\n" not in LINE and len(LINE) <= 280
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
